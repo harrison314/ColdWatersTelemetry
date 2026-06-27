@@ -25,6 +25,7 @@ The mode offers the following types of events ([see definitions](src/src/ColdWat
 * `message`
 * `toBattlestations`
 * `missionOrders`
+* `ownNoiseLevel` (include ambient noise level)
 
 ## Install Guide
 Installing the mod

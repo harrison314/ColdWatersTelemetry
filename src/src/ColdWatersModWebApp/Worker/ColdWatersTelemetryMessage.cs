@@ -16,6 +16,7 @@ namespace ColdWatersModWebApp.Worker;
 [JsonDerivedType(typeof(MessageChangeMessage), typeDiscriminator: "message")]
 [JsonDerivedType(typeof(ToBattlestationsMessage), typeDiscriminator: "toBattlestations")]
 [JsonDerivedType(typeof(MissionOrdersChangeMessage), typeDiscriminator: "missionOrders")]
+[JsonDerivedType(typeof(OwnNoiseLevelChangeMessage), typeDiscriminator: "ownNoiseLevel")]
 public abstract partial class ColdWatersTelemetryMessage
 {
 }
@@ -155,6 +156,23 @@ public partial class MissionOrdersChangeMessage : ColdWatersTelemetryMessage
 {
     [JsonPropertyName("value")]
     public string? Value
+    {
+        get;
+        set;
+    }
+}
+
+public partial class OwnNoiseLevelChangeMessage : ColdWatersTelemetryMessage
+{
+    [JsonPropertyName("value")]
+    public double Value
+    {
+        get;
+        set;
+    }
+
+    [JsonPropertyName("ambientNoise")]
+    public double AmbientNoise
     {
         get;
         set;
