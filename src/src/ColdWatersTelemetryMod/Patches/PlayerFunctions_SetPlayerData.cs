@@ -31,7 +31,7 @@ namespace ColdWatersMod.Patches
                 depthUnderKeelWarned = __instance.depthUnderKeelWarned;
                 try
                 {
-                    PatchLoader.Server.WriteMessage(string.Concat("{\"kid\":\"depthUnderKeelWarned\",\"value\":", depthUnderKeelWarned, "}"));
+                    PatchLoader.Server.WriteMessage(string.Concat("{\"kid\":\"depthUnderKeelWarned\",\"value\":", depthUnderKeelWarned ? "true" : "false", "}"));
                 }
                 catch (Exception ex)
                 {
