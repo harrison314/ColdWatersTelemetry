@@ -141,6 +141,119 @@ namespace ColdWatersMod
             }
         }
 
+        public JsonBuilder AddArray(string name, float[] values)
+        {
+            if (values != null)
+            {
+                if (this.isInsert)
+                {
+                    this.sb.Append(", ");
+                }
+                else
+                {
+                    this.isInsert = true;
+                }
+
+                this.sb.Append('"');
+                this.EscapeJsonString(name, this.sb);
+                this.sb.Append("\":[");
+                for (int i = 0; i < values.Length; i++)
+                {
+                    if (i != 0)
+                    {
+                        this.sb.Append(',');
+                    }
+                    this.sb.Append(values[i].ToString(CultureInfo.InvariantCulture));
+                }
+
+                this.sb.Append(']');
+                return this;
+
+            }
+            else
+            {
+                return this.AddNull(name);
+            }
+        }
+
+        public JsonBuilder AddArray(string name, string[] values)
+        {
+            if (values != null)
+            {
+                if (this.isInsert)
+                {
+                    this.sb.Append(", ");
+                }
+                else
+                {
+                    this.isInsert = true;
+                }
+
+                this.sb.Append('"');
+                this.EscapeJsonString(name, this.sb);
+                this.sb.Append("\":[");
+                for (int i = 0; i < values.Length; i++)
+                {
+                    if (i != 0)
+                    {
+                        this.sb.Append(',');
+                    }
+
+                    if (values[i] == null)
+                    {
+                        this.sb.Append("null");
+                    }
+                    else
+                    {
+                        this.EscapeJsonString(values[i], this.sb);
+                    }
+                }
+
+                this.sb.Append(']');
+                return this;
+
+            }
+            else
+            {
+                return this.AddNull(name);
+            }
+        }
+
+        public JsonBuilder AddArray(string name, bool[] values)
+        {
+            if (values != null)
+            {
+                if (this.isInsert)
+                {
+                    this.sb.Append(", ");
+                }
+                else
+                {
+                    this.isInsert = true;
+                }
+
+                this.sb.Append('"');
+                this.EscapeJsonString(name, this.sb);
+                this.sb.Append("\":[");
+                for (int i = 0; i < values.Length; i++)
+                {
+                    if (i != 0)
+                    {
+                        this.sb.Append(',');
+                    }
+                    this.sb.Append(values[i] ? "true" : "false");
+                }
+
+                this.sb.Append(']');
+                return this;
+
+            }
+            else
+            {
+                return this.AddNull(name);
+            }
+        }
+
         public JsonBuilder AddNull(string name)
         {
             if (this.isInsert)
