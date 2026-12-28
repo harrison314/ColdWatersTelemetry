@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <InvariantGlobalization>true</InvariantGlobalization>
     <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
@@ -14,7 +15,11 @@
   </PropertyGroup>
 
   <Target Name="DeleteFiles" AfterTargets="Publish">
-    <Delete Files="$(PublishDir)libman.json"/>
+    <Delete Files="$(PublishDir)libman.json" />
   </Target>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="11.0.1" />
+  </ItemGroup>
 
 </Project>

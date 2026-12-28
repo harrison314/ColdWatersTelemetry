@@ -10,16 +10,19 @@ namespace ColdWatersModWebApp.Worker;
 public class UpdateWorker : BackgroundService
 {
     private readonly IHttpClientFactory httpClientFactory;
+    private readonly IEnumerable<IEventConsumer> consumers;
     private readonly EventHub<UpdateModel> writer;
     private readonly IOptions<ColdWatersSettings> settings;
     private readonly ILogger<UpdateWorker> logger;
 
     public UpdateWorker(IHttpClientFactory httpClientFactory,
+        IEnumerable<IEventConsumer> consumers,
         EventHub<UpdateModel> writer,
         IOptions<ColdWatersSettings> settings,
         ILogger<UpdateWorker> logger)
     {
         this.httpClientFactory = httpClientFactory;
+        this.consumers = consumers;
         this.writer = writer;
         this.settings = settings;
         this.logger = logger;
@@ -64,6 +67,7 @@ public class UpdateWorker : BackgroundService
                             continue;
                         }
 
+                        await this.consumers.ForEach(message, stoppingToken);
                         this.ProcessEvent(ref model, message);
                         this.writer.Notify(model);
                     }

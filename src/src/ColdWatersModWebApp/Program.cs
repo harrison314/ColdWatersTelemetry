@@ -1,4 +1,5 @@
 using ColdWatersModWebApp.Endpoints.Update;
+using ColdWatersModWebApp.Services;
 using ColdWatersModWebApp.Worker;
 using Microsoft.AspNetCore.Http.HttpResults;
 using System.Text.Json.Serialization;
@@ -14,6 +15,10 @@ public class Program
         builder.Services
           .AddOptions<Services.ColdWatersSettings>()
           .BindConfiguration("ColdWatersSettings");
+
+        builder.Services
+         .AddOptions<Services.ControlPanelSettings>()
+         .BindConfiguration("ControlPanelSettings");
 
         //builder.Services.ConfigureHttpJsonOptions(options =>
         //{
@@ -32,6 +37,14 @@ public class Program
 
         builder.Services.AddSingleton<EventHub<UpdateModel>>();
         builder.Services.AddHostedService<UpdateWorker>();
+
+        if (builder.Configuration.GetValue<bool>("ControlPanelSettings:Enabled"))
+        {
+            builder.Services.AddSingleton<ControlPanelHub>();
+            builder.Services.AddSingleton<IEventConsumer>(sp => sp.GetRequiredService<ControlPanelHub>());
+
+            builder.Services.AddHostedService<ControlPanelWorker>();
+        }
 
 
         WebApplication app = builder.Build();
