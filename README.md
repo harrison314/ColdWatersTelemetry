@@ -43,7 +43,7 @@ Run web app
 In the `appsetings.json` configuration file, you can set the address for the SSE endpoint and configure filtering of game messages.
 
 ## Control panel
-I created a control panel for this mod using an Arduino Uno ([project file](src/ArduinoProject/ColdWaters.ino)) and a [TM1638](https://futuranet.it/futurashop/image/catalog/data/Download/TM1638_V1.3_EN.pdf).
+I created a control panel for this mod using an Arduino Uno ([project file](src/ArduinoProject/ColdWaters/ColdWaters.ino)) and a [TM1638](https://futuranet.it/futurashop/image/catalog/data/Download/TM1638_V1.3_EN.pdf).
 
 ![Cold Waters Web APP](doc/images/ControlPanel.jpg)
 

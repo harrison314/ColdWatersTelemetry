@@ -83,14 +83,13 @@ void processCommand(String &cmd) {
   }
 
   if (end < 6 || cmd[end - 3] != '*'){
+    SendErrorCode(ERR_CODE_INVALID_MSG_FORMAT);
     return;
   }
 
   const size_t star = end - 3;
 
-  // Parse hexadecimal checksum.
   uint8_t expectedChecksum = 0;
-
   for (size_t i = star + 1; i < end; ++i) {
     char c = cmd[i];
     uint8_t digit;
@@ -105,6 +104,7 @@ void processCommand(String &cmd) {
       digit = c - 'a' + 10;
     }
     else{
+      SendErrorCode(ERR_CODE_INVALID_MSG_FORMAT);
       return;
     }
 
@@ -121,14 +121,13 @@ void processCommand(String &cmd) {
     return;
   }
 
-  // Validate command name.
   for (size_t i = 0; i < 3; ++i) {
     if (cmd[i] < 'A' || cmd[i] > 'Z'){
+      SendErrorCode(ERR_CODE_INVALID_MSG_FORMAT);
       return;
     }
   }
 
-  // Parse decimal parameters.
   uint16_t params[8];
   uint8_t paramCount = 0;
   size_t pos = 3;
@@ -157,7 +156,6 @@ void processCommand(String &cmd) {
 
       hasDigit = true;
 
-      // Check overflow before multiplication.
       uint8_t digit = c - '0';
 
       if (value > (65535UL - digit) / 10) {
@@ -176,7 +174,6 @@ void processCommand(String &cmd) {
     params[paramCount++] = (uint16_t)value;
   }
 
-  // Process commands.
   if (cmd.startsWith("SLS")) {
     SetLedState(paramCount, params);
   } else if (cmd.startsWith("SDB")) {
@@ -278,7 +275,6 @@ void SetDisplayValue(uint8_t paramCount, uint16_t *params) {
     return;
   }
 
-  // Each display number addresses one four-digit half of the TM1638 module.
   uint8_t integerDigits[5];
   uint8_t integerDigitCount = 0;
   uint16_t remaining = integerPart;
@@ -320,17 +316,13 @@ void SetDisplayValue(uint8_t paramCount, uint16_t *params) {
 
 void sendCommand(const String &cmd) {
   uint8_t checksum = 0;
-
-  // Calculate XOR checksum.
   for (size_t i = 0; i < cmd.length(); ++i) {
     checksum ^= (uint8_t)cmd[i];
   }
 
-  // Send command.
   Serial.print(cmd);
   Serial.print('*');
 
-  // Send checksum as two hexadecimal digits.
   if (checksum < 0x10) {
     Serial.print('0');
   }
