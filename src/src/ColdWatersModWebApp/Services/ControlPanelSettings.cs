@@ -14,8 +14,15 @@ public class ControlPanelSettings
         set;
     }
 
+    public Dictionary<string, string[]> Bindings
+    {
+        get;
+        set;
+    }
+
     public ControlPanelSettings()
     {
         this.SerialPort = string.Empty;
+        this.Bindings = new Dictionary<string, string[]>();
     }
 }

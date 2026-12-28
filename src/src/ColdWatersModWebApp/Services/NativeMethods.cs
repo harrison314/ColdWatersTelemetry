@@ -1,14 +1,17 @@
 ﻿using System.ComponentModel;
 using System.Runtime.InteropServices;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ColdWatersModWebApp.Services;
 
 internal static partial class NativeMethods
 {
     public const uint INPUT_KEYBOARD = 1;
-    public const uint KEYEVENTF_SCANCODE = 0x0008;
+
+    public const uint KEYEVENTF_EXTENDEDKEY = 0x0001;
     public const uint KEYEVENTF_KEYUP = 0x0002;
+    public const uint KEYEVENTF_SCANCODE = 0x0008;
+
+    private const ushort ExtendedScanCodePrefix = 0xE000;
 
     [StructLayout(LayoutKind.Sequential)]
     public struct INPUT
@@ -51,8 +54,15 @@ internal static partial class NativeMethods
     [LibraryImport("user32.dll", SetLastError = true)]
     public static partial uint SendInput(uint nInputs, Span<INPUT> pInputs, int cbSize);
 
-    public static void SendKey(ushort scanCode, bool keyUp)
+    public static void SendKey(NativeKeyCode keyCode, bool keyUp)
     {
+        ushort scanCode = (ushort)keyCode;
+        bool extended = (scanCode & 0xFF00) == ExtendedScanCodePrefix;
+        if (extended)
+        {
+            scanCode &= 0x00FF;
+        }
+
         Span<INPUT> inputs = stackalloc INPUT[1];
         inputs[0].type = INPUT_KEYBOARD;
         inputs[0].data = new InputUnion
@@ -61,7 +71,9 @@ internal static partial class NativeMethods
             {
                 wVk = 0,
                 wScan = scanCode,
-                dwFlags = KEYEVENTF_SCANCODE | (keyUp ? KEYEVENTF_KEYUP : 0)
+                dwFlags = KEYEVENTF_SCANCODE
+                    | (extended ? KEYEVENTF_EXTENDEDKEY : 0)
+                    | (keyUp ? KEYEVENTF_KEYUP : 0)
             }
         };
         
