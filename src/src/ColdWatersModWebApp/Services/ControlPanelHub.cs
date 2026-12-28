@@ -44,6 +44,7 @@ public sealed class ControlPanelHub : IDisposable, IEventConsumer
             IceWarnedMessage ice => this.SetLedState(0, ice.Value),
             MineWarnedMessage mine => this.SetLedState(1, mine.Value),
             DepthUnderKeelWarnedMessage depthWarn => this.SetLedState(2, depthWarn.Value),
+            SonarPingMessage ping => this.LedBlick(3),
             _ => ValueTask.CompletedTask
         };
     }
@@ -238,5 +239,19 @@ public sealed class ControlPanelHub : IDisposable, IEventConsumer
         }
 
         return cmd[chunks[0]];
+    }
+
+    private ValueTask LedBlick(int ledNumber)
+    {
+        _ = this.LedBlickAsync(ledNumber);
+        return ValueTask.CompletedTask;
+    }
+
+    private async ValueTask LedBlickAsync(int ledNumber)
+    {
+        await Task.Yield();
+        await this.SetLedState(ledNumber, true);
+        await Task.Delay(750);
+        await this.SetLedState(ledNumber, false);
     }
 }
