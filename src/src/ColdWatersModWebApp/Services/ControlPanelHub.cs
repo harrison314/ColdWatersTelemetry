@@ -29,7 +29,7 @@ public sealed class ControlPanelHub : IDisposable, IEventConsumer
 
     public void Start()
     {
-        this.serialPort = new SerialPort("COM4", 19200, Parity.None, 8, StopBits.One);
+        this.serialPort = new SerialPort(this.controlPanelSettings.Value.SerialPort, 19200, Parity.None, 8, StopBits.One);
         this.serialPort.Handshake = Handshake.None;
         this.serialPort.Open();
 
@@ -225,7 +225,11 @@ public sealed class ControlPanelHub : IDisposable, IEventConsumer
             acc = acc ^ cmdBytes[i];
         }
 
-        int checksum = int.Parse(cmd[chunks[1]], System.Globalization.NumberStyles.HexNumber);
+        if (!int.TryParse(cmd[chunks[1]], System.Globalization.NumberStyles.HexNumber, null, out int checksum))
+        {
+            this.logger.LogDebug("Invalid checksum format.");
+            return ReadOnlySpan<char>.Empty;
+        }
 
         if (acc != checksum)
         {

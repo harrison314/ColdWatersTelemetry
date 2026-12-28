@@ -242,18 +242,15 @@ void SetDisplayBrightness(uint8_t paramCount, uint16_t *params) {
       brightnessValue = PULSE10_16;
       break;
     case 5:
-      brightnessValue = PULSE10_16;
-      break;
-    case 6:
       brightnessValue = PULSE11_16;
       break;
-    case 7:
+    case 6:
       brightnessValue = PULSE12_16;
       break;
-    case 8:
+    case 7:
       brightnessValue = PULSE13_16;
       break;
-    case 9:
+    case 8:
       brightnessValue = PULSE14_16;
       break;
     default:
