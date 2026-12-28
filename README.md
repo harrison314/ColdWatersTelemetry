@@ -50,7 +50,7 @@ I created a control panel for this mod using an Arduino Uno ([project file](src/
 In the current setting it shows:
 * _left display_ - depth,
 * _rigth display_ - speed,
-* _LED 0 - ice warning,
+* _LED 0_ - ice warning,
 * _LED 1_ - mine warning,
 * _LED 2_ - depth under keel warning,
 * _LED 3_ - enemy sonar ping.
