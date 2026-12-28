@@ -48,16 +48,16 @@ I created a control panel for this mod using an Arduino Uno and a [TM1638](https
 ![Cold Waters Web APP](doc/images/ControlPanel.jpg)
 
 In the current setting it shows:
-* left display - depth,
-* rigth display - speed,
-* LED 0 - ice warning,
-* LED 1 - mine warning,
-* LED 2 - depth under keel warning.
+* _left display_ - depth,
+* _rigth display_ - speed,
+* _LED 0 - ice warning,
+* _LED 1_ - mine warning,
+* _LED 2_ - depth under keel warning.
 
 Buttons:
-* BTN0 - quiet,
-* BTN6 - "Give me a ping, Vasily. One ping only, please.",
-* BTN7 - decoy.
+* _BTN0_ - quiet,
+* _BTN6_ - "Give me a ping, Vasily. One ping only, please.",
+* _BTN7_ - decoy.
 
 In _appsettings.json_, you can configure how a button press is transformed into a sequence of key presses.
 
