@@ -42,6 +42,25 @@ Run web app
 
 In the `appsetings.json` configuration file, you can set the address for the SSE endpoint and configure filtering of game messages.
 
+## Control panel
+I created a control panel for this mod using an Arduino Uno and a [TM1638](https://futuranet.it/futurashop/image/catalog/data/Download/TM1638_V1.3_EN.pdf).
+
+![Cold Waters Web APP](doc/images/ControlPanel.jpg)
+
+In the current setting it shows:
+* left display - depth,
+* rigth display - speed,
+* LED 0 - ice warning,
+* LED 1 - mine warning,
+* LED 2 - depth under keel warning.
+
+Buttons:
+* BTN0 - quiet,
+* BTN6 - "Give me a ping, Vasily. One ping only, please.",
+* BTN7 - decoy.
+
+In _appsettings.json_, you can configure how a button press is transformed into a sequence of key presses.
+
 ## Development
 For development, you need to have the _.NET Framework 3.5_ enabled on Windows and _.NET 10_ installed, with
 _BepInEx_ for 32-bit installed in game (see <https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5> `BepInEx_win_x86_5.4.23.5.zip`).
